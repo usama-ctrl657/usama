@@ -12,7 +12,7 @@ import ScrollFeed from './components/ScrollFeed';
 import QuizSection from './components/QuizSection';
 import { SLIDES, THEMES } from './data';
 import { Theme } from './types';
-import { BookOpen, HelpCircle, Heart, Star, CheckCircle, Share2, Compass } from 'lucide-react';
+import { BookOpen, HelpCircle, Heart, Star, CheckCircle, Share2 } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'feed' | 'wordbyword' | 'quiz'>('feed');
@@ -111,33 +111,7 @@ export default function App() {
       {/* Main Container */}
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 py-6 md:py-10 flex flex-col items-center gap-8 animate-fade-in">
         
-        {/* Progress Tracker Widget */}
-        <div className="w-full max-w-2xl bg-white/40 dark:bg-slate-900/40 p-4 rounded-3xl border border-stone-200/50 dark:border-slate-800/50 backdrop-blur-md shadow-sm font-sans flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-amber-500/10 dark:bg-amber-400/5 border border-amber-500/20 text-amber-700 dark:text-amber-400 rounded-2xl">
-              <Compass className="w-5 h-5 animate-spin-slow" />
-            </div>
-            <div>
-              <h4 className="text-xs font-bold text-stone-700 dark:text-slate-200">آپ کی سیکھنے کی پیشرفت (Your Progress)</h4>
-              <p className="text-[11px] text-stone-500 dark:text-slate-400 mt-0.5">
-                {completedSlides.length} میں سے {SLIDES.length} مراحل مکمل ہو چکے ہیں
-              </p>
-            </div>
-          </div>
 
-          {/* Graphical Progress Bar */}
-          <div className="flex items-center gap-3 w-full md:w-auto flex-1 md:flex-none justify-end">
-            <div className="w-32 md:w-40 h-2 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-emerald-500 rounded-full transition-all duration-500"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-            <span className="text-xs font-bold font-mono text-stone-600 dark:text-slate-300">
-              {progressPercent}%
-            </span>
-          </div>
-        </div>
 
         {/* Dynamic Display based on active Tab */}
         {activeTab === 'wordbyword' ? (
