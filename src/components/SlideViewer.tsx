@@ -46,7 +46,7 @@ export default function SlideViewer({
   const [isAutoplay, setIsAutoplay] = useState(false);
   const [autoplayDelay, setAutoplayDelay] = useState(7); // seconds
   const [activeWordIndex, setActiveWordIndex] = useState<number | null>(null);
-  const [isInterlinear, setIsInterlinear] = useState(false);
+  const [isInterlinear, setIsInterlinear] = useState(true);
   const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Stop audio on slide change

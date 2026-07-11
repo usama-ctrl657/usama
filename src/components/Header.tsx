@@ -1,8 +1,8 @@
 import { BookOpen, HelpCircle, Layers, ListCollapse } from 'lucide-react';
 
 interface HeaderProps {
-  activeTab: 'slides' | 'feed' | 'wordbyword' | 'quiz';
-  setActiveTab: (tab: 'slides' | 'feed' | 'wordbyword' | 'quiz') => void;
+  activeTab: 'feed' | 'wordbyword' | 'quiz';
+  setActiveTab: (tab: 'feed' | 'wordbyword' | 'quiz') => void;
   onOpenSidebar: () => void;
 }
 
@@ -42,17 +42,17 @@ export default function Header({ activeTab, setActiveTab, onOpenSidebar }: Heade
       {/* Main Mode Navigation Tabs */}
       <div className="w-full max-w-xl bg-stone-100/80 dark:bg-slate-950/40 p-1.5 rounded-2xl border border-stone-200/40 dark:border-slate-800/40 flex justify-between gap-1.5 font-sans shadow-inner">
         <button
-          onClick={() => setActiveTab('slides')}
+          onClick={() => setActiveTab('feed')}
           className={`flex-1 flex flex-col md:flex-row items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all duration-300 cursor-pointer ${
-            activeTab === 'slides'
+            activeTab === 'feed'
               ? 'bg-white dark:bg-slate-800 text-amber-800 dark:text-amber-400 border border-stone-200/50 dark:border-slate-700 shadow-sm font-bold scale-[1.02]'
               : 'text-stone-500 dark:text-slate-400 hover:text-stone-800 dark:hover:text-slate-200 hover:bg-white/40 dark:hover:bg-slate-800/40'
           }`}
-          id="tab-slides"
+          id="tab-feed"
         >
-          <Layers className="w-4 h-4 text-amber-500" />
-          <span className="font-urdu text-[13px]">سلائیڈ شو</span>
-          <span className="text-[9px] opacity-75 font-normal md:ml-0.5">(Slideshow)</span>
+          <BookOpen className="w-4 h-4 text-blue-500" />
+          <span className="font-urdu text-[13px]">مکمل لسٹ</span>
+          <span className="text-[9px] opacity-75 font-normal md:ml-0.5">(Full Feed)</span>
         </button>
 
         <button
@@ -67,20 +67,6 @@ export default function Header({ activeTab, setActiveTab, onOpenSidebar }: Heade
           <BookOpen className="w-4 h-4 text-emerald-500" />
           <span className="font-urdu text-[13px]">لفظ بہ لفظ</span>
           <span className="text-[9px] opacity-75 font-normal md:ml-0.5">(Word-by-Word)</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('feed')}
-          className={`flex-1 flex flex-col md:flex-row items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all duration-300 cursor-pointer ${
-            activeTab === 'feed'
-              ? 'bg-white dark:bg-slate-800 text-amber-800 dark:text-amber-400 border border-stone-200/50 dark:border-slate-700 shadow-sm font-bold scale-[1.02]'
-              : 'text-stone-500 dark:text-slate-400 hover:text-stone-800 dark:hover:text-slate-200 hover:bg-white/40 dark:hover:bg-slate-800/40'
-          }`}
-          id="tab-feed"
-        >
-          <BookOpen className="w-4 h-4 text-blue-500" />
-          <span className="font-urdu text-[13px]">مکمل لسٹ</span>
-          <span className="text-[9px] opacity-75 font-normal md:ml-0.5">(Full Feed)</span>
         </button>
 
         <button

@@ -15,7 +15,7 @@ import { Theme } from './types';
 import { BookOpen, HelpCircle, Heart, Star, CheckCircle, Share2, Compass } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'slides' | 'feed' | 'wordbyword' | 'quiz'>('slides');
+  const [activeTab, setActiveTab] = useState<'feed' | 'wordbyword' | 'quiz'>('feed');
   const [currentSlideId, setCurrentSlideId] = useState<string>('cover');
   const [currentTheme, setCurrentTheme] = useState<Theme>(THEMES[0]);
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
@@ -32,7 +32,7 @@ export default function App() {
   // Handle Keyboard Arrow Keys for Slide navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (activeTab !== 'slides' && activeTab !== 'wordbyword') return;
+      if (activeTab !== 'wordbyword') return;
       
       const currentIndex = SLIDES.findIndex((s) => s.id === currentSlideId);
       if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
@@ -76,7 +76,7 @@ export default function App() {
   const handleSelectSlide = (slideId: string) => {
     setCurrentSlideId(slideId);
     if (activeTab === 'quiz' || activeTab === 'feed') {
-      setActiveTab('slides');
+      setActiveTab('wordbyword');
     }
   };
 
@@ -140,7 +140,7 @@ export default function App() {
         </div>
 
         {/* Dynamic Display based on active Tab */}
-        {activeTab === 'slides' || activeTab === 'wordbyword' ? (
+        {activeTab === 'wordbyword' ? (
           /* Slide View (Interlinear or standard based on active tab) */
           <div className="w-full flex flex-col items-center gap-8">
             <SlideViewer
@@ -154,7 +154,7 @@ export default function App() {
               isCompleted={completedSlides.includes(currentSlide.id)}
             />
             {/* Display word-by-word info notice if they clicked WordbyWord tab */}
-            {activeTab === 'wordbyword' && !currentSlide.arabic && (
+            {!currentSlide.arabic && (
               <div className="p-4 bg-amber-500/10 dark:bg-amber-400/5 border border-amber-500/20 rounded-2xl max-w-md text-center">
                 <p className="font-urdu text-sm text-amber-900 dark:text-amber-400">
                   اس سلائیڈ پر کوئی عربی عبارت موجود نہیں ہے۔ لفظ بہ لفظ دیکھنے کے لیے ثناء، تسمیہ یا سورتوں والی سلائیڈز پر جائیں۔
