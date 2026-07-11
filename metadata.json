@@ -1,0 +1,6 @@
+{
+  "name": "Namaz Ka Tarjuma",
+  "description": "نبی اکرم صلی اللہ علیہ وسلم کے طریقے کے مطابق نماز کے کلمات کا آسان اور خوبصورت اردو ترجمہ۔",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
